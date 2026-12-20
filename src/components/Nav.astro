@@ -1,0 +1,37 @@
+---
+// Normalize trailing slashes so active-page matching works cleanly on both dev and static hosts.
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+];
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="site-brand" href="/">Shubodh C</a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        {
+          links.map((link) => {
+            const isActive = currentPath === link.href;
+            return (
+              <li>
+                <a
+                  class="nav-link"
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

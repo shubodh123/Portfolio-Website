@@ -1,0 +1,479 @@
+/* ==========================================================================
+   Shubodh C — Global Stylesheet
+   Plain CSS only. No frameworks, no gradients, no extra colors.
+   ========================================================================== */
+
+:root {
+  /* Palette — ONLY these three colors */
+  --white: #FFFFFF;
+  --black: #000000;
+  --red: #E10600;
+
+  /* Typography — only Switzer 400 and Khand 700 are loaded */
+  --font-heading: 'Khand', sans-serif;
+  --font-body: 'Switzer', sans-serif;
+
+  /* Layout */
+  --max-width: 920px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* Vertical rhythm */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: clamp(3rem, 7vw, 5.5rem);
+  --space-xl: clamp(4rem, 10vw, 7.5rem);
+
+  /* Border */
+  --border-weight: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Base & Reset
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Push footer to the bottom on short pages */
+main {
+  flex: 1 0 auto;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   Note: Never apply bold, semibold, or italic to Switzer (only 400 is loaded).
+   Emphasis uses Khand 700, color, or size instead.
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--black);
+  margin: 0 0 var(--space-md) 0;
+}
+
+h1 {
+  font-size: clamp(3.25rem, 11vw, 6.75rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.05;
+}
+
+p {
+  margin: 0 0 var(--space-sm) 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  max-width: 62ch;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* If <strong> or <b> is ever used inside body copy, switch to Khand 700
+   so the browser never fakes a bold Switzer weight. */
+strong,
+b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Highlight utility for a single key word in a headline */
+.accent {
+  color: var(--red);
+}
+
+.lead {
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  line-height: 1.4;
+  max-width: 46ch;
+}
+
+/* --------------------------------------------------------------------------
+   Links & Focus States
+   -------------------------------------------------------------------------- */
+
+a {
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--black);
+}
+
+/* Strong, unmistakable keyboard focus outline */
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* Skip link — hidden off-screen until focused via keyboard */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--gutter);
+  z-index: 100;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: var(--space-sm);
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   Layout Helpers
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--space-lg);
+}
+
+.page-main {
+  padding-block: var(--space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Header & Navigation
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  border-bottom: var(--border-weight) solid var(--black);
+  background-color: var(--white);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding-block: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.site-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: var(--red);
+}
+
+.nav-list {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1rem, 4vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--black);
+  text-decoration: none;
+  padding-bottom: 0.25rem;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--red);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & CTAs
+   -------------------------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  padding: 0.9rem 1.75rem;
+  border: var(--border-weight) solid var(--red);
+  background-color: var(--red);
+  color: var(--white);
+}
+
+.button:hover {
+  background-color: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.text-cta {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--black);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: var(--border-weight) solid var(--black);
+}
+
+.text-cta:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+/* --------------------------------------------------------------------------
+   Home Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(4.5rem, 12vw, 8.5rem);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 12vw, 7.5rem);
+  margin-bottom: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   About Page Content Blocks
+   -------------------------------------------------------------------------- */
+
+.content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.content-block {
+  border-top: var(--border-weight) solid var(--black);
+  padding-top: var(--space-md);
+}
+
+.simple-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  max-width: 62ch;
+}
+
+.simple-list li {
+  margin-bottom: var(--space-xs);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+}
+
+/* --------------------------------------------------------------------------
+   Projects Grid & Card
+   -------------------------------------------------------------------------- */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+@media (min-width: 640px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: var(--border-weight) solid var(--black);
+  padding: var(--space-md);
+  background-color: var(--white);
+}
+
+.project-card-body {
+  margin-bottom: var(--space-md);
+}
+
+.project-card-title {
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  margin-bottom: var(--space-sm);
+}
+
+.project-card-description {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.project-card-link {
+  align-self: flex-start;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--red);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: var(--border-weight) solid var(--red);
+}
+
+.project-card-link:hover {
+  color: var(--black);
+  border-bottom-color: var(--black);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  border-top: var(--border-weight) solid var(--black);
+  padding-block: var(--space-md);
+  background-color: var(--white);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+.footer-copy {
+  font-size: 0.9375rem;
+  margin: 0;
+  color: var(--black);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--black);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.footer-links a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}

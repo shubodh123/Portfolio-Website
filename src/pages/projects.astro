@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+// [PLACEHOLDER: edit, add, or remove projects directly in this list]
+const projects = [
+  {
+    title: '[PLACEHOLDER: Project One]',
+    description:
+      '[PLACEHOLDER: one or two sentences describing what this project is, what problem it solved, and your role.]',
+    href: 'https://example.com',
+    linkLabel: '[PLACEHOLDER: View project]',
+  },
+  {
+    title: '[PLACEHOLDER: Project Two]',
+    description:
+      '[PLACEHOLDER: one or two sentences describing what this project is, what problem it solved, and your role.]',
+    href: 'https://example.com',
+    linkLabel: '[PLACEHOLDER: View project]',
+  },
+  {
+    title: '[PLACEHOLDER: Project Three]',
+    description:
+      '[PLACEHOLDER: one or two sentences describing what this project is, what problem it solved, and your role.]',
+    href: 'https://example.com',
+    linkLabel: '[PLACEHOLDER: View project]',
+  },
+  {
+    title: '[PLACEHOLDER: Project Four]',
+    description:
+      '[PLACEHOLDER: one or two sentences describing what this project is, what problem it solved, and your role.]',
+    href: 'https://example.com',
+    linkLabel: '[PLACEHOLDER: View project]',
+  },
+];
+---
+
+<BaseLayout
+  title="Projects — Shubodh C"
+  description="[PLACEHOLDER: short summary of things Shubodh C has built and worked on.]"
+>
+  <section class="page-main">
+    <div class="container">
+      <h1>Selected <span class="accent">Projects</span></h1>
+
+      <p class="lead">
+        [PLACEHOLDER: one short sentence introducing the work listed below.]
+      </p>
+
+      <div class="projects-grid">
+        {
+          projects.map((project) => (
+            <ProjectCard
+              title={project.title}
+              description={project.description}
+              href={project.href}
+              linkLabel={project.linkLabel}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
